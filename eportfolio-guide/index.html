@@ -196,6 +196,7 @@ dialog p{color:#e8efe9;text-align:center;font-size:15px;margin-top:10px}
 .map th{font-family:var(--f-display);font-size:14px;color:var(--muted);font-weight:600}
 .map td:first-child{white-space:nowrap;font-weight:600;color:var(--brand)}
 .mapwrap{overflow-x:auto;margin:0 24px 20px}
+.vc strong{color:var(--brand);font-variant-numeric:tabular-nums}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:15px;color:var(--muted)}
 .flow span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);font-weight:600}
 .flow i{font-style:normal;color:var(--brand)}
@@ -223,7 +224,7 @@ dialog p{color:#e8efe9;text-align:center;font-size:15px;margin-top:10px}
     <span class="eyebrow">คู่มือการอบรมเชิงปฏิบัติการ · สพป.อุดรธานี เขต 3</span>
     <h1>ทำ <em>E-Portfolio</em> ได้เอง ตั้งแต่ศูนย์จนส่งงาน</h1>
     <p class="lede">สอนทีละขั้นสำหรับคนที่ไม่เคยทำมาก่อน ตั้งแต่สมัครอีเมล <span class="mono">@udonthani3.go.th</span> เตรียมโฟลเดอร์หลักฐานใน Google Drive ทำเว็บจากแม่แบบใน Canva ไปจนถึงส่งลิงก์เข้าระบบของเขต ทุกภาพมีวงสีแดงบอกตำแหน่งที่ต้องคลิก</p>
-    <div class="meta"><span><strong>5</strong> บท</span><span><strong>68</strong> ขั้นตอน</span><span>ใช้คอมพิวเตอร์ + Google Chrome</span></div>
+    <div class="meta"><span><strong>5</strong> บท</span><span><strong>68</strong> ขั้นตอน</span><span>ใช้คอมพิวเตอร์ + Google Chrome</span><span class="vc" id="vc" hidden>ผู้เข้าชม <strong id="vc-people">–</strong> คน · เปิดอ่าน <strong id="vc-views">–</strong> ครั้ง</span></div>
     <div class="flow" aria-label="ลำดับงาน"><span>อีเมลเขต</span><i>→</i><span>รหัสผ่าน</span><i>→</i><span>โฟลเดอร์ Drive</span><i>→</i><span>เว็บใน Canva</span><i>→</i><span>ส่งลิงก์</span></div>
 
     <div class="chapters">
@@ -494,5 +495,23 @@ dialog p{color:#e8efe9;text-align:center;font-size:15px;margin-top:10px}
 })();
 </script>
 
+
+<script>/* visitor-counter */
+(function(){
+  var API='https://abacus.jasoncameron.dev', NS='jirapongjoke-eportfolio-guide';
+  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function flag(store,k){try{if(store.getItem(k))return true;store.setItem(k,'1');return false}catch(e){return true}}
+  function call(kind,key){return fetch(API+'/'+kind+'/'+NS+'/'+key,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return typeof d.value==='number'?d.value:null}).catch(function(){return null})}
+  var newPerson=!local&&!flag(window.localStorage,'eg-counted-person');
+  var newVisit=!local&&!flag(window.sessionStorage,'eg-counted-visit');
+  Promise.all([call(newPerson?'hit':'get','people'),call(newVisit?'hit':'get','views')]).then(function(v){
+    if(v[0]===null&&v[1]===null)return;
+    var f=function(n){return n===null||n<0?'–':n.toLocaleString('th-TH')};
+    document.getElementById('vc-people').textContent=f(v[0]);
+    document.getElementById('vc-views').textContent=f(v[1]);
+    document.getElementById('vc').hidden=false;
+  });
+})();
+</script>
 </body>
 </html>
